@@ -1,0 +1,13 @@
+.DS_Store
+.build/
+.tools/
+.env
+**/bin/
+**/obj/
+**/TestResults/
+**/xcuserdata/
+*.xcuserstate
+*.xcresult
+infra/data/
+artifacts/
+ios/Config/Local.xcconfig

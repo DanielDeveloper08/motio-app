@@ -1,0 +1,2 @@
+// Set the real HTTPS deployment URL before distribution.
+API_BASE_URL = https:/$()/api.example.invalid/api

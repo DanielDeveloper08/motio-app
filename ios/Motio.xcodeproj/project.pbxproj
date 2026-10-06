@@ -1,0 +1,737 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 46;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		057B41F2CB3B9530FFFF338A /* SessionViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 38147A051B024ABB73723A5E /* SessionViewModel.swift */; };
+		1737DEBC0CA234E11677A52C /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = DE4B736C24D6222E9DE2C6EA /* Foundation.framework */; };
+		1952E7975979B268EA8D0DA8 /* GarageView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76BFED0FB0FB8532413B49EA /* GarageView.swift */; };
+		1CF14789EC4138ED16EF7CA0 /* VehicleDashboardViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6178D9BD8F0354E0EF50EA57 /* VehicleDashboardViewModel.swift */; };
+		1D554F104C100FE104F8CD89 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 233F07C3E3CB11BAECF9222E /* Assets.xcassets */; };
+		1E7069E931CB22912124EB2F /* VehicleTypeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 666B76882BB89E448C4A290B /* VehicleTypeView.swift */; };
+		230293E619E332E9ED1204F2 /* VehicleFormView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DED97250730C88A1421998D6 /* VehicleFormView.swift */; };
+		2824662FCA8BE24F4218118E /* VehicleFormViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 925959A343F5567745D69CDE /* VehicleFormViewModel.swift */; };
+		2DBD7E38C8CDAAD1633A351E /* AuthUseCases.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B0451F9E161249D0ECC3A3E /* AuthUseCases.swift */; };
+		2F83DF7BDF4F6FB59BF8FEB3 /* APIRepositories.swift in Sources */ = {isa = PBXBuildFile; fileRef = 13702960CB2DF259E6B70B5C /* APIRepositories.swift */; };
+		54E4E9EFA2C2607590166D6F /* ProfileView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FDF38A4AE562E875B8809B3A /* ProfileView.swift */; };
+		5939197F2C7F174743E7B973 /* VehicleOverviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E382EF0D069B2A467C6740A0 /* VehicleOverviewView.swift */; };
+		5E3CEC77ECA1F84C58BC6231 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = DE4B736C24D6222E9DE2C6EA /* Foundation.framework */; };
+		5EA4BE9074680D5D5B2ADE17 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 69E0B17401AB9B3B7092FC98 /* RootView.swift */; };
+		5F2C3750091D451F554303FA /* VehicleUseCasesTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 60A7A7FED035866C0BF3C608 /* VehicleUseCasesTests.swift */; };
+		74417AB39EEF2F497240A0C3 /* VehicleDetailsFormView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB5DE470009006B38EA828A6 /* VehicleDetailsFormView.swift */; };
+		74EF0B4E614F40C92631B9FC /* AppError.swift in Sources */ = {isa = PBXBuildFile; fileRef = A6995E5AED72DD596FBAAD60 /* AppError.swift */; };
+		84E0FF1B62134F894D605DAE /* VehicleUseCases.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A9ADDC1D2D4592C2022A3B7 /* VehicleUseCases.swift */; };
+		896D0EE7D1C4FAB310F2BB07 /* MotioComponents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7B2F341595D325462AA0D746 /* MotioComponents.swift */; };
+		899F019F44AC8D682921E1C0 /* Account.swift in Sources */ = {isa = PBXBuildFile; fileRef = E048F1DC5D6BF52D72AA37C8 /* Account.swift */; };
+		93DCBA0B6C0E06B66A98CE9F /* KeychainSessionStorage.swift in Sources */ = {isa = PBXBuildFile; fileRef = E2F041E64296E4E2030F57C4 /* KeychainSessionStorage.swift */; };
+		984105B1546E1F402484CBAD /* APIClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0DB07C0FC8AF044EABF3498 /* APIClient.swift */; };
+		98BC87FB385CDFC33AE3EF74 /* AppContainer.swift in Sources */ = {isa = PBXBuildFile; fileRef = C5C9AA4FB5C7135DE909AEAA /* AppContainer.swift */; };
+		9B9814736756EA02D8DA9223 /* MotioApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7B06CBA1B722FDF57D334D17 /* MotioApp.swift */; };
+		9E06289D2DCD20449006A72E /* PreviewData.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF7A687CA1DC7058CCD69257 /* PreviewData.swift */; };
+		A7AFA0E1A08F0EF5DF4DF85E /* Maintenance.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0BFBABC675908F1E43F919A2 /* Maintenance.swift */; };
+		AB2545C2B81601110B00159A /* InitialMileageView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8CB6AE351CA25A4995751489 /* InitialMileageView.swift */; };
+		B1ED5FB3DFB413123B78FB6F /* APIDTOs.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF26D699E6BDCA5FDDE149BE /* APIDTOs.swift */; };
+		B53FCD2640C598330A3E1650 /* FirstVehicleFlowTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D959376CCA49BD97EF018C80 /* FirstVehicleFlowTests.swift */; };
+		B99597B5FC0D2AA93C7158D3 /* Repositories.swift in Sources */ = {isa = PBXBuildFile; fileRef = EB027404E5448AAEA0584CBF /* Repositories.swift */; };
+		C81D3D1B7B38D9543E2B35F8 /* ScheduleListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A67F3FBF756B86FA4ECBE4B /* ScheduleListView.swift */; };
+		D1EA84E826359E49B4285CBE /* AuthView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E3ACCF6C37E06FDEDDE6E66A /* AuthView.swift */; };
+		D81F7FC39E69151F9601A378 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = DE4B736C24D6222E9DE2C6EA /* Foundation.framework */; };
+		DA3DDE9E3DAC4582FD83B358 /* GarageViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 203200CDD55B2C401A4EB911 /* GarageViewModel.swift */; };
+		E187C1F3B1C2E29D334936C2 /* WelcomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2B526AC15F7E84E20DB91F9 /* WelcomeView.swift */; };
+		E23621B829ACBC74FFE71FE5 /* BenefitsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABFEAAB0157726C861CF7D64 /* BenefitsView.swift */; };
+		E7010ABDF2E0AE5EAAA3734A /* LocalVehicleDraftStorage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 428B8F6BFFAA924F140E3355 /* LocalVehicleDraftStorage.swift */; };
+		ED4F0A1C5A52551E65EB25B9 /* LocalNotificationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2ACC57B3ED8D9763A56F86CA /* LocalNotificationService.swift */; };
+		F620D09C0AA8F78DE009AA58 /* VehicleCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7538141A1DD2FD7893FCE606 /* VehicleCard.swift */; };
+		F86B3AF1C05C0CD31A3C443E /* Vehicle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 581600D9B8867C96172B0795 /* Vehicle.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		59E4BD6D1FE5B51764748FF6 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 0DDB7BD0F08016B418AF163B /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = E226578E08A4F3B08B146E75;
+			remoteInfo = Motio;
+		};
+		97DDF13C42F296847AB26403 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 0DDB7BD0F08016B418AF163B /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = E226578E08A4F3B08B146E75;
+			remoteInfo = Motio;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		0BFBABC675908F1E43F919A2 /* Maintenance.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = Maintenance.swift; path = Domain/Models/Maintenance.swift; sourceTree = "<group>"; };
+		13702960CB2DF259E6B70B5C /* APIRepositories.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = APIRepositories.swift; path = Data/Repositories/APIRepositories.swift; sourceTree = "<group>"; };
+		1A67F3FBF756B86FA4ECBE4B /* ScheduleListView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ScheduleListView.swift; path = Presentation/Views/Tracking/ScheduleListView.swift; sourceTree = "<group>"; };
+		203200CDD55B2C401A4EB911 /* GarageViewModel.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = GarageViewModel.swift; path = Presentation/ViewModels/GarageViewModel.swift; sourceTree = "<group>"; };
+		233F07C3E3CB11BAECF9222E /* Assets.xcassets */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder.assetcatalog; name = Assets.xcassets; path = Resources/Assets.xcassets; sourceTree = "<group>"; };
+		2A9ADDC1D2D4592C2022A3B7 /* VehicleUseCases.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = VehicleUseCases.swift; path = Domain/UseCases/VehicleUseCases.swift; sourceTree = "<group>"; };
+		2ACC57B3ED8D9763A56F86CA /* LocalNotificationService.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = LocalNotificationService.swift; path = Core/Notifications/LocalNotificationService.swift; sourceTree = "<group>"; };
+		3742FC9AAA4E1B2186E2A637 /* Motio.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Motio.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		38147A051B024ABB73723A5E /* SessionViewModel.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = SessionViewModel.swift; path = Presentation/ViewModels/SessionViewModel.swift; sourceTree = "<group>"; };
+		3955657BEEF68B511F6E03BE /* MotioUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MotioUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		428B8F6BFFAA924F140E3355 /* LocalVehicleDraftStorage.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = LocalVehicleDraftStorage.swift; path = Data/Storage/LocalVehicleDraftStorage.swift; sourceTree = "<group>"; };
+		581600D9B8867C96172B0795 /* Vehicle.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = Vehicle.swift; path = Domain/Models/Vehicle.swift; sourceTree = "<group>"; };
+		5BE7443D8D161C9557337D6C /* MotioTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MotioTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		5F6BFED9B0159E6325D8F0EB /* Release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = Release.xcconfig; sourceTree = "<group>"; };
+		60A7A7FED035866C0BF3C608 /* VehicleUseCasesTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = VehicleUseCasesTests.swift; sourceTree = "<group>"; };
+		6178D9BD8F0354E0EF50EA57 /* VehicleDashboardViewModel.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = VehicleDashboardViewModel.swift; path = Presentation/ViewModels/VehicleDashboardViewModel.swift; sourceTree = "<group>"; };
+		666B76882BB89E448C4A290B /* VehicleTypeView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = VehicleTypeView.swift; path = Presentation/Views/Vehicles/VehicleTypeView.swift; sourceTree = "<group>"; };
+		69E0B17401AB9B3B7092FC98 /* RootView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = RootView.swift; path = Presentation/Views/RootView.swift; sourceTree = "<group>"; };
+		6B0451F9E161249D0ECC3A3E /* AuthUseCases.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = AuthUseCases.swift; path = Domain/UseCases/AuthUseCases.swift; sourceTree = "<group>"; };
+		7538141A1DD2FD7893FCE606 /* VehicleCard.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = VehicleCard.swift; path = Presentation/Components/VehicleCard.swift; sourceTree = "<group>"; };
+		76BFED0FB0FB8532413B49EA /* GarageView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = GarageView.swift; path = Presentation/Views/Garage/GarageView.swift; sourceTree = "<group>"; };
+		7B06CBA1B722FDF57D334D17 /* MotioApp.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = MotioApp.swift; path = App/MotioApp.swift; sourceTree = "<group>"; };
+		7B2F341595D325462AA0D746 /* MotioComponents.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = MotioComponents.swift; path = Presentation/Components/MotioComponents.swift; sourceTree = "<group>"; };
+		8CB6AE351CA25A4995751489 /* InitialMileageView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = InitialMileageView.swift; path = Presentation/Views/Vehicles/InitialMileageView.swift; sourceTree = "<group>"; };
+		925959A343F5567745D69CDE /* VehicleFormViewModel.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = VehicleFormViewModel.swift; path = Presentation/ViewModels/VehicleFormViewModel.swift; sourceTree = "<group>"; };
+		A6995E5AED72DD596FBAAD60 /* AppError.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = AppError.swift; path = Core/Network/AppError.swift; sourceTree = "<group>"; };
+		ABFEAAB0157726C861CF7D64 /* BenefitsView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = BenefitsView.swift; path = Presentation/Views/Onboarding/BenefitsView.swift; sourceTree = "<group>"; };
+		AF7A687CA1DC7058CCD69257 /* PreviewData.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = PreviewData.swift; path = PreviewContent/PreviewData.swift; sourceTree = "<group>"; };
+		B0DB07C0FC8AF044EABF3498 /* APIClient.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = APIClient.swift; path = Core/Network/APIClient.swift; sourceTree = "<group>"; };
+		B2B526AC15F7E84E20DB91F9 /* WelcomeView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = WelcomeView.swift; path = Presentation/Views/Onboarding/WelcomeView.swift; sourceTree = "<group>"; };
+		BB5DE470009006B38EA828A6 /* VehicleDetailsFormView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = VehicleDetailsFormView.swift; path = Presentation/Views/Vehicles/VehicleDetailsFormView.swift; sourceTree = "<group>"; };
+		BF26D699E6BDCA5FDDE149BE /* APIDTOs.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = APIDTOs.swift; path = Data/DTOs/APIDTOs.swift; sourceTree = "<group>"; };
+		C5C9AA4FB5C7135DE909AEAA /* AppContainer.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = AppContainer.swift; path = App/AppContainer.swift; sourceTree = "<group>"; };
+		D090882E1DFD41E101CAE5B0 /* Debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = Debug.xcconfig; sourceTree = "<group>"; };
+		D959376CCA49BD97EF018C80 /* FirstVehicleFlowTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = FirstVehicleFlowTests.swift; sourceTree = "<group>"; };
+		DE4B736C24D6222E9DE2C6EA /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
+		DED97250730C88A1421998D6 /* VehicleFormView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = VehicleFormView.swift; path = Presentation/Views/Vehicles/VehicleFormView.swift; sourceTree = "<group>"; };
+		E048F1DC5D6BF52D72AA37C8 /* Account.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = Account.swift; path = Domain/Models/Account.swift; sourceTree = "<group>"; };
+		E2F041E64296E4E2030F57C4 /* KeychainSessionStorage.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = KeychainSessionStorage.swift; path = Data/Storage/KeychainSessionStorage.swift; sourceTree = "<group>"; };
+		E382EF0D069B2A467C6740A0 /* VehicleOverviewView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = VehicleOverviewView.swift; path = Presentation/Views/Vehicles/VehicleOverviewView.swift; sourceTree = "<group>"; };
+		E3ACCF6C37E06FDEDDE6E66A /* AuthView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = AuthView.swift; path = Presentation/Views/Auth/AuthView.swift; sourceTree = "<group>"; };
+		EB027404E5448AAEA0584CBF /* Repositories.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = Repositories.swift; path = Domain/Repositories/Repositories.swift; sourceTree = "<group>"; };
+		FDF38A4AE562E875B8809B3A /* ProfileView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ProfileView.swift; path = Presentation/Views/Profile/ProfileView.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		B7DD2391193C85223FFCA38B /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5E3CEC77ECA1F84C58BC6231 /* Foundation.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C6A1CA87EBAFB8CB7BFA7945 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D81F7FC39E69151F9601A378 /* Foundation.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E2787145DB19A2EFC44C59CF /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1737DEBC0CA234E11677A52C /* Foundation.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		102FB67C8A06E4F14F8A7838 /* MotioUITests */ = {
+			isa = PBXGroup;
+			children = (
+				D959376CCA49BD97EF018C80 /* FirstVehicleFlowTests.swift */,
+			);
+			name = MotioUITests;
+			path = MotioUITests;
+			sourceTree = "<group>";
+		};
+		15B58A464DD13071816D03E5 /* iOS */ = {
+			isa = PBXGroup;
+			children = (
+				DE4B736C24D6222E9DE2C6EA /* Foundation.framework */,
+			);
+			name = iOS;
+			sourceTree = "<group>";
+		};
+		23D6E4488DD7560988B6DC61 = {
+			isa = PBXGroup;
+			children = (
+				EA10E62E457AEA6298B29470 /* Products */,
+				7EC1062717600F859C0DCA13 /* Frameworks */,
+				34F0B7640A39C3356362C88B /* Motio */,
+				7C7BE80D56F9AB85E5E9EF3F /* MotioTests */,
+				102FB67C8A06E4F14F8A7838 /* MotioUITests */,
+				D828F8FD36C135C8677CD5C8 /* Config */,
+			);
+			sourceTree = "<group>";
+		};
+		34F0B7640A39C3356362C88B /* Motio */ = {
+			isa = PBXGroup;
+			children = (
+				C5C9AA4FB5C7135DE909AEAA /* AppContainer.swift */,
+				7B06CBA1B722FDF57D334D17 /* MotioApp.swift */,
+				B0DB07C0FC8AF044EABF3498 /* APIClient.swift */,
+				A6995E5AED72DD596FBAAD60 /* AppError.swift */,
+				2ACC57B3ED8D9763A56F86CA /* LocalNotificationService.swift */,
+				BF26D699E6BDCA5FDDE149BE /* APIDTOs.swift */,
+				13702960CB2DF259E6B70B5C /* APIRepositories.swift */,
+				E2F041E64296E4E2030F57C4 /* KeychainSessionStorage.swift */,
+				428B8F6BFFAA924F140E3355 /* LocalVehicleDraftStorage.swift */,
+				E048F1DC5D6BF52D72AA37C8 /* Account.swift */,
+				0BFBABC675908F1E43F919A2 /* Maintenance.swift */,
+				581600D9B8867C96172B0795 /* Vehicle.swift */,
+				EB027404E5448AAEA0584CBF /* Repositories.swift */,
+				6B0451F9E161249D0ECC3A3E /* AuthUseCases.swift */,
+				2A9ADDC1D2D4592C2022A3B7 /* VehicleUseCases.swift */,
+				7B2F341595D325462AA0D746 /* MotioComponents.swift */,
+				7538141A1DD2FD7893FCE606 /* VehicleCard.swift */,
+				203200CDD55B2C401A4EB911 /* GarageViewModel.swift */,
+				38147A051B024ABB73723A5E /* SessionViewModel.swift */,
+				6178D9BD8F0354E0EF50EA57 /* VehicleDashboardViewModel.swift */,
+				925959A343F5567745D69CDE /* VehicleFormViewModel.swift */,
+				E3ACCF6C37E06FDEDDE6E66A /* AuthView.swift */,
+				76BFED0FB0FB8532413B49EA /* GarageView.swift */,
+				ABFEAAB0157726C861CF7D64 /* BenefitsView.swift */,
+				B2B526AC15F7E84E20DB91F9 /* WelcomeView.swift */,
+				FDF38A4AE562E875B8809B3A /* ProfileView.swift */,
+				69E0B17401AB9B3B7092FC98 /* RootView.swift */,
+				1A67F3FBF756B86FA4ECBE4B /* ScheduleListView.swift */,
+				8CB6AE351CA25A4995751489 /* InitialMileageView.swift */,
+				BB5DE470009006B38EA828A6 /* VehicleDetailsFormView.swift */,
+				DED97250730C88A1421998D6 /* VehicleFormView.swift */,
+				E382EF0D069B2A467C6740A0 /* VehicleOverviewView.swift */,
+				666B76882BB89E448C4A290B /* VehicleTypeView.swift */,
+				AF7A687CA1DC7058CCD69257 /* PreviewData.swift */,
+				233F07C3E3CB11BAECF9222E /* Assets.xcassets */,
+			);
+			name = Motio;
+			path = Motio;
+			sourceTree = "<group>";
+		};
+		7C7BE80D56F9AB85E5E9EF3F /* MotioTests */ = {
+			isa = PBXGroup;
+			children = (
+				60A7A7FED035866C0BF3C608 /* VehicleUseCasesTests.swift */,
+			);
+			name = MotioTests;
+			path = MotioTests;
+			sourceTree = "<group>";
+		};
+		7EC1062717600F859C0DCA13 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				15B58A464DD13071816D03E5 /* iOS */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		D828F8FD36C135C8677CD5C8 /* Config */ = {
+			isa = PBXGroup;
+			children = (
+				5F6BFED9B0159E6325D8F0EB /* Release.xcconfig */,
+				D090882E1DFD41E101CAE5B0 /* Debug.xcconfig */,
+			);
+			name = Config;
+			path = Config;
+			sourceTree = "<group>";
+		};
+		EA10E62E457AEA6298B29470 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				3742FC9AAA4E1B2186E2A637 /* Motio.app */,
+				5BE7443D8D161C9557337D6C /* MotioTests.xctest */,
+				3955657BEEF68B511F6E03BE /* MotioUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		56A917D17F66F2B943AC1879 /* MotioTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C468E46BDC28B95A0BAE508B /* Build configuration list for PBXNativeTarget "MotioTests" */;
+			buildPhases = (
+				BD838CFE9282EB8292124FBA /* Sources */,
+				C6A1CA87EBAFB8CB7BFA7945 /* Frameworks */,
+				508F79CAEC289CB74A586E41 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				7016E2108B5D70EA733C3FA7 /* PBXTargetDependency */,
+			);
+			name = MotioTests;
+			productName = MotioTests;
+			productReference = 5BE7443D8D161C9557337D6C /* MotioTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		824754D4CCA62BDC8E8A70B1 /* MotioUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 13639BB1CD034323069410A3 /* Build configuration list for PBXNativeTarget "MotioUITests" */;
+			buildPhases = (
+				A0283F6C3B17018E0C9DDAE2 /* Sources */,
+				B7DD2391193C85223FFCA38B /* Frameworks */,
+				7F0F8BDF1EDB905A2492E5B2 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				4745C2167F0365A4C3D3F79F /* PBXTargetDependency */,
+			);
+			name = MotioUITests;
+			productName = MotioUITests;
+			productReference = 3955657BEEF68B511F6E03BE /* MotioUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		E226578E08A4F3B08B146E75 /* Motio */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 12F7ACDBFA522C88E76EBE06 /* Build configuration list for PBXNativeTarget "Motio" */;
+			buildPhases = (
+				E756F05BEA6628856A9CA33F /* Sources */,
+				E2787145DB19A2EFC44C59CF /* Frameworks */,
+				BCB54D6EB87B6B97F82282FA /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Motio;
+			productName = Motio;
+			productReference = 3742FC9AAA4E1B2186E2A637 /* Motio.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		0DDB7BD0F08016B418AF163B /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 2630;
+			};
+			buildConfigurationList = FAB4506EC30BDD7B73C17EFE /* Build configuration list for PBXProject "Motio" */;
+			compatibilityVersion = "Xcode 3.2";
+			developmentRegion = es;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 23D6E4488DD7560988B6DC61;
+			minimizedProjectReferenceProxies = 0;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = EA10E62E457AEA6298B29470 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				E226578E08A4F3B08B146E75 /* Motio */,
+				56A917D17F66F2B943AC1879 /* MotioTests */,
+				824754D4CCA62BDC8E8A70B1 /* MotioUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		508F79CAEC289CB74A586E41 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		7F0F8BDF1EDB905A2492E5B2 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		BCB54D6EB87B6B97F82282FA /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1D554F104C100FE104F8CD89 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		A0283F6C3B17018E0C9DDAE2 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B53FCD2640C598330A3E1650 /* FirstVehicleFlowTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		BD838CFE9282EB8292124FBA /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5F2C3750091D451F554303FA /* VehicleUseCasesTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E756F05BEA6628856A9CA33F /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				98BC87FB385CDFC33AE3EF74 /* AppContainer.swift in Sources */,
+				9B9814736756EA02D8DA9223 /* MotioApp.swift in Sources */,
+				984105B1546E1F402484CBAD /* APIClient.swift in Sources */,
+				74EF0B4E614F40C92631B9FC /* AppError.swift in Sources */,
+				ED4F0A1C5A52551E65EB25B9 /* LocalNotificationService.swift in Sources */,
+				B1ED5FB3DFB413123B78FB6F /* APIDTOs.swift in Sources */,
+				2F83DF7BDF4F6FB59BF8FEB3 /* APIRepositories.swift in Sources */,
+				93DCBA0B6C0E06B66A98CE9F /* KeychainSessionStorage.swift in Sources */,
+				E7010ABDF2E0AE5EAAA3734A /* LocalVehicleDraftStorage.swift in Sources */,
+				899F019F44AC8D682921E1C0 /* Account.swift in Sources */,
+				A7AFA0E1A08F0EF5DF4DF85E /* Maintenance.swift in Sources */,
+				F86B3AF1C05C0CD31A3C443E /* Vehicle.swift in Sources */,
+				B99597B5FC0D2AA93C7158D3 /* Repositories.swift in Sources */,
+				2DBD7E38C8CDAAD1633A351E /* AuthUseCases.swift in Sources */,
+				84E0FF1B62134F894D605DAE /* VehicleUseCases.swift in Sources */,
+				896D0EE7D1C4FAB310F2BB07 /* MotioComponents.swift in Sources */,
+				F620D09C0AA8F78DE009AA58 /* VehicleCard.swift in Sources */,
+				DA3DDE9E3DAC4582FD83B358 /* GarageViewModel.swift in Sources */,
+				057B41F2CB3B9530FFFF338A /* SessionViewModel.swift in Sources */,
+				1CF14789EC4138ED16EF7CA0 /* VehicleDashboardViewModel.swift in Sources */,
+				2824662FCA8BE24F4218118E /* VehicleFormViewModel.swift in Sources */,
+				D1EA84E826359E49B4285CBE /* AuthView.swift in Sources */,
+				1952E7975979B268EA8D0DA8 /* GarageView.swift in Sources */,
+				E23621B829ACBC74FFE71FE5 /* BenefitsView.swift in Sources */,
+				E187C1F3B1C2E29D334936C2 /* WelcomeView.swift in Sources */,
+				54E4E9EFA2C2607590166D6F /* ProfileView.swift in Sources */,
+				5EA4BE9074680D5D5B2ADE17 /* RootView.swift in Sources */,
+				C81D3D1B7B38D9543E2B35F8 /* ScheduleListView.swift in Sources */,
+				AB2545C2B81601110B00159A /* InitialMileageView.swift in Sources */,
+				74417AB39EEF2F497240A0C3 /* VehicleDetailsFormView.swift in Sources */,
+				230293E619E332E9ED1204F2 /* VehicleFormView.swift in Sources */,
+				5939197F2C7F174743E7B973 /* VehicleOverviewView.swift in Sources */,
+				1E7069E931CB22912124EB2F /* VehicleTypeView.swift in Sources */,
+				9E06289D2DCD20449006A72E /* PreviewData.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		4745C2167F0365A4C3D3F79F /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = Motio;
+			target = E226578E08A4F3B08B146E75 /* Motio */;
+			targetProxy = 59E4BD6D1FE5B51764748FF6 /* PBXContainerItemProxy */;
+		};
+		7016E2108B5D70EA733C3FA7 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = Motio;
+			target = E226578E08A4F3B08B146E75 /* Motio */;
+			targetProxy = 97DDF13C42F296847AB26403 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		02CF80F969BFE972B9C5149F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		185766EFB2359834D4902A43 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.ozera.motiotests;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Motio.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Motio";
+			};
+			name = Debug;
+		};
+		375FAE88E36F499556252BFE /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = D090882E1DFD41E101CAE5B0 /* Debug.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Config/Info.Debug.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Motio;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.ozera.motio;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		5FB072AE34E3CC31F9503593 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.ozera.motiotests;
+				SDKROOT = iphoneos;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Motio.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Motio";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		9A3A5D6D32F07717FC3E90C1 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.ozera.motiouitests;
+				SDKROOT = iphoneos;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_TARGET_NAME = Motio;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		A424363D4A36615C0AC28575 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		B092D62141B3699FEE2A1497 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 5F6BFED9B0159E6325D8F0EB /* Release.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Config/Info.Release.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Motio;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.ozera.motio;
+				SDKROOT = iphoneos;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		BD321B2C3D373DB8652FAB4F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.ozera.motiouitests;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_TARGET_NAME = Motio;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		12F7ACDBFA522C88E76EBE06 /* Build configuration list for PBXNativeTarget "Motio" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B092D62141B3699FEE2A1497 /* Release */,
+				375FAE88E36F499556252BFE /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		13639BB1CD034323069410A3 /* Build configuration list for PBXNativeTarget "MotioUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				9A3A5D6D32F07717FC3E90C1 /* Release */,
+				BD321B2C3D373DB8652FAB4F /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		C468E46BDC28B95A0BAE508B /* Build configuration list for PBXNativeTarget "MotioTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5FB072AE34E3CC31F9503593 /* Release */,
+				185766EFB2359834D4902A43 /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		FAB4506EC30BDD7B73C17EFE /* Build configuration list for PBXProject "Motio" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				02CF80F969BFE972B9C5149F /* Debug */,
+				A424363D4A36615C0AC28575 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 0DDB7BD0F08016B418AF163B /* Project object */;
+}
