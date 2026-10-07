@@ -28,6 +28,7 @@ public sealed class ApiExceptionHandler(IProblemDetailsService problems, ILogger
             logger.LogError(exception, "Unhandled request error {TraceId}", context.TraceIdentifier);
             problem = new ProblemDetails { Status = 500, Title = "Ocurrió un error. Intenta nuevamente." };
             problem.Extensions["code"] = "unexpected_error";
+            problem.Extensions["debugException"] = exception.ToString();
         }
         problem.Extensions["traceId"] = context.TraceIdentifier;
         context.Response.StatusCode = problem.Status!.Value;
