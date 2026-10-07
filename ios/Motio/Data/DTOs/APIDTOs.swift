@@ -108,6 +108,16 @@ struct CreateVehicleDTO: Encodable, Sendable {
     }
 }
 
+struct VehicleCatalogImageDTO: Codable, Sendable {
+    let year: Int
+    let make: String
+    let model: String
+    let trim: String?
+    let color: String?
+    let imageUrl: String?
+    let hasImage: Bool
+}
+
 struct ProblemDTO: Decodable {
     let title: String?
     let code: String?

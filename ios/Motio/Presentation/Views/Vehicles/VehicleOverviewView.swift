@@ -55,43 +55,217 @@ struct VehicleOverviewView: View {
     }
 
     @ViewBuilder private func dashboardContent(_ value: VehicleDashboard) -> some View {
-        VStack(alignment: .leading, spacing: 20) {
-            HStack(spacing: 18) {
+        VStack(alignment: .leading, spacing: 26) {
+            // 1. Hero del Vehículo: Identidad visual protagónica
+            VStack(spacing: 8) {
+                VStack(spacing: 3) {
+                    Text(value.vehicle.title)
+                        .font(.title2.weight(.bold))
+                        .foregroundStyle(.primary)
+                        .multilineTextAlignment(.center)
+                    Text(value.vehicle.subtitle)
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                }
+                .frame(maxWidth: .infinity)
+
                 PhotosPicker(selection: $selectedPhoto, matching: .images) {
                     ZStack(alignment: .bottomTrailing) {
-                        VehicleGlyph(type: value.vehicle.type)
+                        VehicleCatalogImageView(
+                            year: value.vehicle.year,
+                            make: value.vehicle.brand,
+                            model: value.vehicle.model,
+                            type: value.vehicle.type,
+                            width: nil,
+                            height: 160,
+                            cornerRadius: 24
+                        )
                         Image(systemName: value.vehicle.hasPhoto ? "checkmark.circle.fill" : "camera.fill")
-                            .font(.caption2.bold()).foregroundStyle(.white)
-                            .padding(4).background(Color.blue, in: Circle())
+                            .font(.caption2.bold())
+                            .foregroundStyle(.white)
+                            .padding(6)
+                            .background(MotioTheme.electricGlowGradient, in: Circle())
+                            .shadow(color: MotioTheme.electricBlue.opacity(0.35), radius: 6, y: 2)
+                            .padding(8)
                     }
                 }
-                VStack(alignment: .leading, spacing: 6) {
-                    Text(value.vehicle.title).font(.title.bold()); Text(value.vehicle.subtitle).foregroundStyle(.secondary)
-                    Text(value.vehicle.mileageLabel).font(.title3.bold()).monospacedDigit()
+                .buttonStyle(.plain)
+                .accessibilityLabel("Foto del vehículo. Toca para cambiarla.")
+
+                // Barra de Salud y Odómetro
+                HStack(spacing: 12) {
+                    HealthBadge(status: value.overallStatus)
+
+                    Spacer()
+
+                    Button {
+                        model.showMileage = true
+                    } label: {
+                        HStack(spacing: 6) {
+                            Image(systemName: "speedometer")
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
+                            Text(value.vehicle.mileageLabel)
+                                .font(.subheadline.weight(.semibold))
+                                .foregroundStyle(.primary)
+                                .monospacedDigit()
+                            Image(systemName: "pencil")
+                                .font(.caption2)
+                                .foregroundStyle(.tertiary)
+                        }
+                        .padding(.horizontal, 12)
+                        .padding(.vertical, 6)
+                        .background(Color(.secondarySystemGroupedBackground), in: Capsule())
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel("Kilometraje actual: \(value.vehicle.mileageLabel). Toca para actualizar.")
+                }
+                .padding(.top, 6)
+            }
+            .padding(18)
+            .background(Color(.secondarySystemGroupedBackground).opacity(0.6), in: RoundedRectangle(cornerRadius: 26, style: .continuous))
+
+            // 2. Módulo Principal: Próximo Mantenimiento Vital
+            if let next = value.nextMaintenance {
+                VStack(alignment: .leading, spacing: 14) {
+                    HStack {
+                        Label("PRÓXIMO SERVICIO", systemImage: "sparkles")
+                            .font(.system(size: 11, weight: .bold, design: .rounded))
+                            .foregroundStyle(.secondary)
+                            .tracking(0.6)
+                        Spacer()
+                        MaintenanceBadge(status: next.status)
+                    }
+
+                    HStack(alignment: .top, spacing: 14) {
+                        Image(systemName: next.type.symbol)
+                            .font(.title3)
+                            .foregroundStyle(next.status.color)
+                            .frame(width: 48, height: 48)
+                            .background(next.status.color.opacity(0.12), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+
+                        VStack(alignment: .leading, spacing: 4) {
+                            Text(next.type.name)
+                                .font(.headline.weight(.bold))
+                                .foregroundStyle(.primary)
+                            Text(dueSummary(for: next))
+                                .font(.subheadline)
+                                .foregroundStyle(.secondary)
+                                .monospacedDigit()
+                        }
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                    }
+
+                    Button {
+                        model.showMaintenance = true
+                    } label: {
+                        HStack {
+                            Text("Registrar este mantenimiento")
+                                .font(.subheadline.weight(.semibold))
+                            Spacer()
+                            Image(systemName: "arrow.right")
+                                .font(.caption.weight(.bold))
+                        }
+                        .padding(.horizontal, 18)
+                        .padding(.vertical, 14)
+                        .background(MotioTheme.brandGradient, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+                        .foregroundStyle(.white)
+                        .shadow(color: MotioTheme.electricBlue.opacity(0.30), radius: 10, y: 4)
+                    }
+                    .buttonStyle(.plain)
+                    .padding(.top, 2)
+                }
+                .padding(20)
+                .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 24, style: .continuous))
+                .overlay(
+                    RoundedRectangle(cornerRadius: 24, style: .continuous)
+                        .stroke(Color.primary.opacity(0.04), lineWidth: 1)
+                )
+                .shadow(color: Color.black.opacity(0.03), radius: 8, x: 0, y: 3)
+            } else {
+                VStack(alignment: .leading, spacing: 12) {
+                    Label("PLAN DE SALUD", systemImage: "calendar.badge.clock")
+                        .font(.system(size: 11, weight: .bold, design: .rounded))
+                        .foregroundStyle(.secondary)
+                        .tracking(0.6)
+                    Text("Configura un plan para predecir cuándo tu vehículo necesita atención.")
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                    Button("Configurar plan de mantenimiento") {
+                        model.showConfigureSchedule = true
+                    }
+                    .buttonStyle(.borderedProminent)
+                    .controlSize(.regular)
+                }
+                .padding(20)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 24, style: .continuous))
+            }
+
+            // 3. Acciones de Gestión
+            HStack(spacing: 12) {
+                Button {
+                    model.showMaintenance = true
+                } label: {
+                    Label("Mantenimiento", systemImage: "wrench.and.screwdriver.fill")
+                        .font(.subheadline.weight(.semibold))
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 14)
+                        .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+                }
+                .buttonStyle(.plain)
+
+                Button {
+                    model.showConfigureSchedule = true
+                } label: {
+                    Label("Plan de alertas", systemImage: "calendar")
+                        .font(.subheadline.weight(.semibold))
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 14)
+                        .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+                }
+                .buttonStyle(.plain)
+            }
+
+            // 4. Mantenimientos Adicionales
+            let others = (value.overdueMaintenance + value.upcomingMaintenance).filter { $0.id != value.nextMaintenance?.id }
+            if !others.isEmpty {
+                VStack(alignment: .leading, spacing: 14) {
+                    Text("Otros servicios programados")
+                        .font(.headline)
+                    ForEach(others) { ScheduleRow(schedule: $0) }
                 }
             }
-            HStack {
-                Label(value.overallStatus.title, systemImage: value.overallStatus.symbol).font(.headline).foregroundStyle(value.overallStatus.color)
-                Spacer(); Text("Estado general").font(.caption).foregroundStyle(.secondary)
-            }.padding(18).background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 22))
 
-            if let next = value.nextMaintenance {
-                VStack(alignment: .leading, spacing: 14) { Text("Próximo mantenimiento").font(.headline); ScheduleRow(schedule: next, prominent: true) }
-            } else { InlineMessage(message: "Registra un mantenimiento con un intervalo o configura un plan para evaluar la salud del vehículo.", isError: false) }
+            // 5. Historial Reciente
+            VStack(alignment: .leading, spacing: 14) {
+                HStack {
+                    Text("Historial reciente").font(.headline)
+                    Spacer()
+                    if !model.history.isEmpty {
+                        Button("Ver todo (\(model.history.count))") { model.showHistory = true }
+                            .font(.subheadline.weight(.medium))
+                            .foregroundStyle(MotioTheme.electricBlue)
+                    }
+                }
+                if model.history.isEmpty {
+                    Text("Aún no hay mantenimientos registrados.")
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                } else {
+                    VStack(spacing: 8) {
+                        ForEach(model.history.prefix(3)) { HistoryRow(record: $0) }
+                    }
+                }
+            }
+        }
+        .padding(20)
+    }
 
-            HStack(spacing: 8) {
-                ActionTile(title: "Kilometraje", symbol: "speedometer") { model.showMileage = true }
-                ActionTile(title: "Mantenimiento", symbol: "wrench.and.screwdriver.fill") { model.showMaintenance = true }
-                ActionTile(title: "Plan", symbol: "calendar.badge.clock") { model.showConfigureSchedule = true }
-            }
-            if !value.upcomingMaintenance.isEmpty || !value.overdueMaintenance.isEmpty {
-                Text("Mantenimientos").font(.title2.bold())
-                ForEach(value.overdueMaintenance + value.upcomingMaintenance) { ScheduleRow(schedule: $0) }
-            }
-            HStack { Text("Historial").font(.title2.bold()); Spacer(); Button("Ver todo") { model.showHistory = true } }
-            if model.history.isEmpty { Text("Aún no hay mantenimientos registrados.").foregroundStyle(.secondary) }
-            else { ForEach(model.history.prefix(3)) { HistoryRow(record: $0) } }
-        }.padding(20)
+    private func dueSummary(for schedule: MaintenanceSchedule) -> String {
+        let mileage = schedule.remainingMileage.map { $0 <= 0 ? "Vencido por kilometraje" : "Faltan \($0.formatted()) km" }
+        let days = schedule.remainingDays.map { $0 <= 0 ? "Vencido por fecha" : "\($0) días restantes" }
+        return [mileage, days].compactMap { $0 }.joined(separator: " · ")
     }
 }
 
@@ -116,11 +290,6 @@ struct ScheduleRow: View {
         let days = schedule.remainingDays.map { $0 <= 0 ? "Vencido por fecha" : "\($0) días restantes" }
         return [mileage, days].compactMap { $0 }.joined(separator: " · ")
     }
-}
-
-private struct ActionTile: View {
-    let title: String; let symbol: String; let action: () -> Void
-    var body: some View { Button(action: action) { Label(title, systemImage: symbol).font(.subheadline.weight(.semibold)).frame(maxWidth: .infinity).padding(.vertical, 16) }.buttonStyle(.glass) }
 }
 
 struct HistoryRow: View {

@@ -29,7 +29,9 @@ struct RootView: View {
                         ExpensesView(model: TrackingViewModel(useCases: container.vehicles, notifications: container.notifications))
                     }
                     Tab("Perfil", systemImage: "person.crop.circle") { ProfileView(session: session) }
-                }.id(account.id)
+                }
+                .tint(MotioTheme.electricBlue)
+                .id(account.id)
             } else {
                 NavigationStack(path: $path) {
                     WelcomeView(begin: { path.append(.benefits) }, login: { path.append(.login) })
@@ -43,6 +45,7 @@ struct RootView: View {
                 }
             }
         }
+        .environment(\.vehicleCatalogUseCase, container.catalog)
         .task { await session.restore() }
         .onChange(of: session.account) { _, _ in path = [] }
     }

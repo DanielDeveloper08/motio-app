@@ -49,9 +49,9 @@ struct VehicleGlyph: View {
     var body: some View {
         Image(systemName: type.symbol)
             .font(.system(size: 50, weight: .medium))
-            .foregroundStyle(.blue.gradient)
+            .foregroundStyle(MotioTheme.electricGlowGradient)
             .frame(width: 108, height: 96)
-            .background(.blue.opacity(0.07), in: RoundedRectangle(cornerRadius: 22))
+            .background(MotioTheme.electricBlue.opacity(0.08), in: RoundedRectangle(cornerRadius: 22))
             .accessibilityHidden(true)
     }
 }
@@ -77,13 +77,43 @@ extension MaintenanceStatus {
 }
 
 struct HealthBadge: View {
-    let status: VehicleHealthStatus
+    let title: String
+    let color: Color
+
+    init(status: VehicleHealthStatus) {
+        self.title = status.title
+        self.color = status.color
+    }
+
+    init(status: MaintenanceStatus) {
+        self.title = status.title
+        self.color = status.color
+    }
+
     var body: some View {
-        Label(status.title, systemImage: status.symbol)
-            .font(.caption.weight(.semibold)).foregroundStyle(status.color)
-            .padding(.horizontal, 10).padding(.vertical, 6)
-            .background(status.color.opacity(0.12), in: Capsule())
-            .accessibilityLabel("Estado: \(status.title)")
+        HStack(spacing: 5) {
+            Circle()
+                .fill(color)
+                .frame(width: 7, height: 7)
+            Text(title)
+                .font(.caption.weight(.semibold))
+                .foregroundStyle(color)
+        }
+        .padding(.horizontal, 10)
+        .padding(.vertical, 5)
+        .background(color.opacity(0.10), in: Capsule())
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("Estado del vehículo: \(title)")
+    }
+}
+
+struct CardButtonStyle: ButtonStyle {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .scaleEffect(configuration.isPressed && !reduceMotion ? 0.985 : 1.0)
+            .animation(.spring(response: 0.25, dampingFraction: 0.8), value: configuration.isPressed)
     }
 }
 

@@ -14,7 +14,7 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "E226578E08A4F3B08B146E75"
+               BlueprintIdentifier = "C5B1E2E45F4096FF1A216EB6"
                BuildableName = "Motio.app"
                BlueprintName = "Motio"
                ReferencedContainer = "container:Motio.xcodeproj">
@@ -30,7 +30,7 @@
       <MacroExpansion>
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "E226578E08A4F3B08B146E75"
+            BlueprintIdentifier = "C5B1E2E45F4096FF1A216EB6"
             BuildableName = "Motio.app"
             BlueprintName = "Motio"
             ReferencedContainer = "container:Motio.xcodeproj">
@@ -41,7 +41,7 @@
             skipped = "NO">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "56A917D17F66F2B943AC1879"
+               BlueprintIdentifier = "87EE4B63B6CEFB9A9DB811C9"
                BuildableName = "MotioTests.xctest"
                BlueprintName = "MotioTests"
                ReferencedContainer = "container:Motio.xcodeproj">
@@ -51,7 +51,7 @@
             skipped = "NO">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "824754D4CCA62BDC8E8A70B1"
+               BlueprintIdentifier = "00DB8B923F49C684489DA241"
                BuildableName = "MotioUITests.xctest"
                BlueprintName = "MotioUITests"
                ReferencedContainer = "container:Motio.xcodeproj">
@@ -73,7 +73,7 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "E226578E08A4F3B08B146E75"
+            BlueprintIdentifier = "C5B1E2E45F4096FF1A216EB6"
             BuildableName = "Motio.app"
             BlueprintName = "Motio"
             ReferencedContainer = "container:Motio.xcodeproj">
@@ -90,7 +90,7 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "E226578E08A4F3B08B146E75"
+            BlueprintIdentifier = "C5B1E2E45F4096FF1A216EB6"
             BuildableName = "Motio.app"
             BlueprintName = "Motio"
             ReferencedContainer = "container:Motio.xcodeproj">

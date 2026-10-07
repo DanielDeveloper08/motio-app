@@ -29,6 +29,10 @@ protocol VehicleRepository: Sendable {
     func deleteVehiclePhoto(vehicleID: UUID) async throws -> Vehicle
 }
 
+protocol VehicleCatalogRepository: Sendable {
+    func fetchImage(year: Int, make: String, model: String, trim: String?) async throws -> VehicleCatalogImageDTO
+}
+
 @MainActor protocol VehicleDraftStorage {
     func load(for userID: UUID) -> VehicleDraft?
     func save(_ draft: VehicleDraft, for userID: UUID)

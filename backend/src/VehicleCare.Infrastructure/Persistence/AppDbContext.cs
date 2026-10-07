@@ -28,6 +28,7 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options)
     public DbSet<MaintenanceSchedule> MaintenanceSchedules => Set<MaintenanceSchedule>();
     public DbSet<Expense> Expenses => Set<Expense>();
     public DbSet<Document> Documents => Set<Document>();
+    public DbSet<VehicleCatalogImage> VehicleCatalogImages => Set<VehicleCatalogImage>();
 
     protected override void OnModelCreating(ModelBuilder builder)
     {
@@ -57,6 +58,21 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options)
             b.HasMany(x => x.MaintenanceRecords).WithOne().HasForeignKey(x => x.VehicleId).OnDelete(DeleteBehavior.Cascade);
             b.HasMany(x => x.MaintenanceSchedules).WithOne().HasForeignKey(x => x.VehicleId).OnDelete(DeleteBehavior.Cascade);
             b.ToTable(t => t.HasCheckConstraint("CK_Vehicle_Year", "\"Year\" IS NULL OR \"Year\" >= 1886"));
+        });
+        builder.Entity<VehicleCatalogImage>(b =>
+        {
+            b.HasKey(x => x.Id);
+            b.HasIndex(x => x.NormalizedKey).IsUnique();
+            b.HasIndex(x => new { x.Make, x.Model, x.Year, x.Trim, x.Color });
+            b.Property(x => x.NormalizedKey).HasMaxLength(350);
+            b.Property(x => x.Make).HasMaxLength(80);
+            b.Property(x => x.Model).HasMaxLength(100);
+            b.Property(x => x.Trim).HasMaxLength(80);
+            b.Property(x => x.Color).HasMaxLength(50);
+            b.Property(x => x.ImageUrl).HasMaxLength(1000);
+            b.Property(x => x.Provider).HasMaxLength(50);
+            b.Property(x => x.ProviderReference).HasMaxLength(200);
+            b.ToTable(t => t.HasCheckConstraint("CK_VehicleCatalogImage_Year", "\"Year\" >= 1886"));
         });
         builder.Entity<MaintenanceType>(b =>
         {

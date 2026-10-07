@@ -67,6 +67,7 @@ struct VehicleDraft: Codable, Equatable, Sendable {
     var brand = ""
     var model = ""
     var year = ""
+    var color = ""
     var engine = ""
     var plate = ""
     var nickname = ""

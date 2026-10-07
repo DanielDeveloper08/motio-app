@@ -20,7 +20,12 @@ import SwiftUI
     static var history: [MaintenanceRecord] { [MaintenanceRecord(id: UUID(), type: types[0], performedOn: "2026-10-04", mileage: 42350, cost: Money(amount: 58, currency: "USD"), workshop: "Taller XYZ", notes: nil, oilType: "5W-30", oilBrand: "Mobil 1", documents: [], createdAt: .now)] }
     static var expenses: [ExpenseItem] { [ExpenseItem(id: UUID(), vehicleId: vehicle.id, vehicleName: vehicle.title, maintenanceName: types[0].name, performedOn: "2026-10-04", amount: 58, currency: "USD")] }
     static func container() -> AppContainer {
-        AppContainer(auth: AuthUseCases(repository: PreviewAuthRepository()), vehicles: VehicleUseCases(repository: PreviewVehicleRepository()), drafts: PreviewDraftStorage(), notifications: PreviewNotifications())
+        AppContainer(
+            auth: AuthUseCases(repository: PreviewAuthRepository()),
+            vehicles: VehicleUseCases(repository: PreviewVehicleRepository()),
+            catalog: GetVehicleCatalogImageUseCase(repository: PreviewCatalogRepository()),
+            drafts: PreviewDraftStorage(),
+            notifications: PreviewNotifications())
     }
     static func session(signedIn: Bool = false) -> SessionViewModel {
         let value = container(); let model = SessionViewModel(useCases: value.auth, notifications: value.notifications)
@@ -76,5 +81,19 @@ private struct PreviewNotifications: NotificationScheduling {
     func requestAuthorization() async throws -> Bool { true }
     func synchronize(_ schedules: [MaintenanceSchedule]) async { }
     func clear() async { }
+}
+
+private struct PreviewCatalogRepository: VehicleCatalogRepository {
+    func fetchImage(year: Int, make: String, model: String, trim: String?) async throws -> VehicleCatalogImageDTO {
+        VehicleCatalogImageDTO(
+            year: year,
+            make: make,
+            model: model,
+            trim: trim,
+            color: nil,
+            imageUrl: "https://images.unsplash.com/photo-1549399542-7e3f8b79c341",
+            hasImage: true
+        )
+    }
 }
 #endif

@@ -63,3 +63,20 @@ struct APIVehicleRepository: VehicleRepository {
         return dto.domain
     }
 }
+
+struct APIVehicleCatalogRepository: VehicleCatalogRepository {
+    let client: APIClient
+
+    func fetchImage(year: Int, make: String, model: String, trim: String?) async throws -> VehicleCatalogImageDTO {
+        var queryItems = [
+            "year=\(year)",
+            "make=\(make.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? make)",
+            "model=\(model.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? model)"
+        ]
+        if let trim, !trim.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+            queryItems.append("trim=\(trim.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? trim)")
+        }
+        let path = "catalog/vehicles/image?\(queryItems.joined(separator: "&"))"
+        return try await client.request(path)
+    }
+}

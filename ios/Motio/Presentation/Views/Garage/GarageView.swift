@@ -29,23 +29,40 @@ struct GarageView: View {
                         }
                         .padding(.top, 50)
                     } else {
-                        Text("Un lugar para todo lo que te mueve.").font(.subheadline).foregroundStyle(.secondary)
+                        Text("Un lugar para todo lo que te mueve.")
+                            .font(.subheadline)
+                            .foregroundStyle(.secondary)
+                            .padding(.top, -6)
+
                         Picker("Tipo de vehículo", selection: $model.selectedType) {
                             Text("Todos").tag(VehicleType?.none)
                             ForEach(VehicleType.allCases) { Text($0.title).tag(Optional($0)) }
-                        }.pickerStyle(.segmented)
+                        }
+                        .pickerStyle(.segmented)
+
                         if model.visibleVehicles.isEmpty {
                             ContentUnavailableView("Sin vehículos de este tipo", systemImage: "car.side")
-                        }
-                        ForEach(model.visibleVehicles) { vehicle in
-                            NavigationLink {
-                                VehicleOverviewView(model: VehicleDashboardViewModel(vehicleID: vehicle.id, useCases: useCases, notifications: notifications), deleted: { model.removed(vehicle.id) })
-                            } label: {
-                                VehicleCard(vehicle: vehicle)
-                            }.buttonStyle(.plain).accessibilityIdentifier("garageVehicle_\(vehicle.id)")
+                                .padding(.top, 24)
+                        } else {
+                            VStack(spacing: 14) {
+                                ForEach(model.visibleVehicles) { vehicle in
+                                    NavigationLink {
+                                        VehicleOverviewView(
+                                            model: VehicleDashboardViewModel(vehicleID: vehicle.id, useCases: useCases, notifications: notifications),
+                                            deleted: { model.removed(vehicle.id) }
+                                        )
+                                    } label: {
+                                        VehicleCard(vehicle: vehicle)
+                                    }
+                                    .buttonStyle(CardButtonStyle())
+                                    .accessibilityIdentifier("garageVehicle_\(vehicle.id)")
+                                }
+                            }
                         }
                     }
-                }.padding(20)
+                }
+                .padding(20)
+                .animation(.spring(response: 0.35, dampingFraction: 0.8), value: model.selectedType)
             }
             .background(Color(.systemGroupedBackground))
             .navigationTitle("Mi Garage")
